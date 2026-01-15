@@ -1,0 +1,25 @@
+import requests
+import time
+
+# Replace with your webhook URLs
+webhook1 = "https://discord.com/api/webhooks/1461422806636953807/qCSRfd2OvpO6Dye14AL2c0SFOcKZM5OFisk03KlJI4qXSiE-bZtgi7gLwgtVk7RNqgFL"
+webhook2 = "https://discord.com/api/webhooks/1458018577423536143/G5ry3BoDogPVqi3BT-oNPpcqBltgIOjpcpIfqnJx-kiAEWDWYT-XIzPH4d_vpg_otus7"
+
+# Replace with the user or role to ping
+ping_target = "<@everyone>"  # Or "<@everyone>"
+
+message = f"{ping_target} Darkscript!"
+
+def send_dual_ping():
+    # Ping with first webhook
+    requests.post(webhook1, json={"content": message})
+    print("Ping sent via webhook 1")
+    
+    # Short delay to avoid rate-limit
+    time.sleep(1)
+    
+    # Ping with second webhook
+    requests.post(webhook2, json={"content": message})
+    print("Ping sent via webhook 2")
+
+send_dual_ping()
